@@ -1,0 +1,83 @@
+body {
+  background: #f5f7f9;
+}
+.list-group-item.active {
+  background: #198754;
+  border-color: #198754;
+  color: #fff;
+}
+.card-title small {
+  font-size: 0.75rem;
+}
+/* Ultra-modern hero typography for the Banner */
+.modern-hero {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0.25rem 1rem;
+  /* keep it slightly left-on-large, centered on small */
+  text-align: center;
+  /* improve legibility with a neutral, modern type stack */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #0f172a; /* deep slate */
+  will-change: transform, opacity;
+  animation: modern-hero-entrance 480ms cubic-bezier(.2,.9,.3,1) both;
+}
+
+/* Title: large, clean, airy */
+.modern-hero__title {
+  margin: 0;
+  font-weight: 600;                /* slightly heavy but not too bold */
+  letter-spacing: -0.02em;         /* tight, modern look */
+  line-height: 1.02;
+  color: #06202a;                  /* slightly darker for contrast */
+  font-size: clamp(1.6rem, 3.8vw, 2.6rem); /* responsive size */
+  margin-bottom: 0.35rem;
+}
+
+/* Thin accent rule under the title */
+.modern-hero__title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(90deg, #2d6a4f, #58a05b); /* subtle green accent */
+  border-radius: 2px;
+  margin-top: 12px;
+  margin-left: calc(50% - 28px); /* center the rule relative to text when text centered */
+}
+
+/* Subtitle: light, spacious */
+.modern-hero__subtitle {
+  margin: 0;
+  margin-top: 0.65rem;
+  color: #556170;                  /* muted slate */
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  line-height: 1.5;
+  max-width: 60ch;
+}
+
+/* Entrance animation (subtle fade + rise) */
+@keyframes modern-hero-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive tweak: left-align on wider screens for a more editorial layout */
+@media (min-width: 992px) {
+  .modern-hero {
+    text-align: left;
+  }
+  .modern-hero__title::after {
+    margin-left: 0; /* align accent with left text when left-aligned */
+  }
+}
+
+
+
